@@ -48,6 +48,13 @@ content="http://abe.sh/block-chords/blockchords.png" />
 	synth.setVolume(-24); // default volume always makes my ears bleed
 	synth.toMaster();
 
+	function unlockAudio() {
+		if (Tone.context && Tone.context.state === 'suspended' && typeof Tone.context.resume === 'function') {
+			Tone.context.resume();
+		}
+	}
+	document.addEventListener('pointerdown', unlockAudio);
+	document.addEventListener('keydown', unlockAudio);
 	var div = document.createElement('div');
 	div.style.height='100%';
 	div.style.lineHeight='0';
@@ -80,11 +87,12 @@ content="http://abe.sh/block-chords/blockchords.png" />
 				block.style.zIndex = 5;
 				block.style.backgroundColor = 'white';
 				block.addEventListener('mouseover', function() {
-					if (this.style.background != 'transparent') {
+					if (this.style.backgroundColor != 'transparent') {
+						unlockAudio();
 						keyBase = randomKey();
 						synth.triggerAttackRelease(4 * keyBase / 5 * 16, '4n', Tone.Time);
 					}
-					this.style.background = 'transparent';
+					this.style.backgroundColor = 'transparent';
 					this.style.zIndex = 1;
 				});
 			}
@@ -92,7 +100,8 @@ content="http://abe.sh/block-chords/blockchords.png" />
 				block.style.zIndex = 5;
 				block.style.backgroundColor = randColorStr;
 				block.addEventListener('mouseover', function() {
-					if (this.style.background != 'transparent') {
+					if (this.style.backgroundColor != 'transparent') {
+						unlockAudio();
 						// random from three octaves of major thirds
 						var r = Math.random();
 						if (r < 0.33) {
@@ -105,7 +114,7 @@ content="http://abe.sh/block-chords/blockchords.png" />
 							synth.triggerAttackRelease( 4*keyBase /5 * Math.ceil(Math.random() * 6), '4n', Tone.Time);
 						}
 					}
-					this.style.background = 'transparent';
+					this.style.backgroundColor = 'transparent';
 					this.style.zIndex = 1;
 				});
 			}
